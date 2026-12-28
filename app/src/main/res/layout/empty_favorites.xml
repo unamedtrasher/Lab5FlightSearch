@@ -1,0 +1,24 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:paddingStart="15dp" android:paddingEnd="15dp" android:visibility="gone">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical">
+        <LinearLayout style="@style/Panel" android:orientation="vertical"
+            android:gravity="center" android:paddingTop="26dp" android:paddingBottom="26dp">
+            <ImageView android:layout_width="52dp" android:layout_height="52dp"
+                android:src="@drawable/heart_off" android:scaleType="center"
+                android:background="@drawable/badge" android:backgroundTint="#FFEAED"
+                android:tint="#E44350" android:contentDescription="@null" />
+            <TextView style="@style/Label.Title" android:text="@string/empty_title"
+                android:gravity="center" android:textSize="17sp" android:layout_marginTop="15dp" />
+            <TextView style="@style/Label" android:text="@string/empty_help" android:gravity="center"
+                android:layout_marginTop="10dp" android:paddingStart="6dp" android:paddingEnd="6dp" />
+        </LinearLayout>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:gravity="center" android:layout_marginTop="12dp">
+            <Button android:id="@+id/svo" style="@style/Shortcut" android:text="@string/svo" />
+            <Button android:id="@+id/muc" style="@style/Shortcut" android:text="@string/muc" />
+            <Button android:id="@+id/dub" style="@style/Shortcut" android:text="@string/dub" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

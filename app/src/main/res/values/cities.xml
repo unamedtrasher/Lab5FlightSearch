@@ -1,0 +1,37 @@
+<resources>
+    <string-array name="airport_cities">
+        <item>SVO|Москва|Moscow Шереметьево</item>
+        <item>MUC|Мюнхен|Munich</item>
+        <item>DUB|Дублин|Dublin</item>
+        <item>LIS|Лиссабон|Lisbon</item>
+        <item>BRU|Брюссель|Brussels</item>
+        <item>AMS|Амстердам|Amsterdam</item>
+        <item>DUS|Дюссельдорф|Dusseldorf</item>
+        <item>TXL|Берлин|Berlin</item>
+        <item>CDG|Париж|Paris</item>
+        <item>AGP|Малага|Malaga</item>
+        <item>BCN|Барселона|Barcelona</item>
+        <item>WAW|Варшава|Warsaw</item>
+        <item>FRA|Франкфурт|Frankfurt</item>
+        <item>GVA|Женева|Geneva Geneve Aeroport</item>
+        <item>HAM|Гамбург|Hamburg</item>
+        <item>MAD|Мадрид|Madrid Suarez</item>
+        <item>ALC|Аликанте|Alicante</item>
+        <item>ATH|Афины|Athens</item>
+        <item>LYS|Лион|Lyon</item>
+        <item>FCO|Рим|Rome</item>
+        <item>ZRH|Цюрих|Zurich</item>
+        <item>MRS|Марсель|Marseille</item>
+        <item>CPH|Копенгаген|Copenhagen</item>
+        <item>BSL|Базель|Basel</item>
+        <item>OSL|Осло|Oslo</item>
+        <item>HER|Ираклион|Heraklion</item>
+        <item>VIE|Вена|Vienna</item>
+        <item>ARN|Стокгольм|Stockholm</item>
+        <item>OPO|Порту|Porto Sa Carneiro</item>
+        <item>HEL|Хельсинки|Helsinki</item>
+        <item>BGY|Милан|Milan</item>
+        <item>SOF|София|Sofia</item>
+        <item>KEF|Кефлавик|Keflavik</item>
+    </string-array>
+</resources>
