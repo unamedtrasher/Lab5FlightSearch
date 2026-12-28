@@ -1,5 +1,65 @@
-<TextView xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:gravity="center"
-    android:text="@string/app_name" />
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@color/navy">
+    <ScrollView android:layout_width="match_parent" android:layout_height="match_parent"
+        android:background="@color/page">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:background="@color/navy" android:padding="24dp">
+                <TextView style="@style/Label.Title.Code" android:text="@string/app_name"
+                    android:textColor="@android:color/white" android:drawableEnd="@drawable/plane"
+                    android:drawableTint="#FFB16B" android:gravity="center_vertical" />
+                <TextView style="@style/Label" android:text="@string/subtitle"
+                    android:layout_marginTop="6dp" android:textColor="#D0E3FF" />
+            </LinearLayout>
+            <TextView android:id="@+id/status" style="@style/Label" android:padding="20dp"
+                android:text="@string/loading" />
+            <LinearLayout android:id="@+id/content" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:padding="16dp"
+                android:orientation="vertical" android:visibility="gone">
+                <LinearLayout style="@style/Panel">
+                    <LinearLayout style="@style/Column">
+                        <TextView android:id="@+id/airports" style="@style/Label.Title.Code"
+                            android:textColor="@color/blue" android:gravity="center" />
+                        <TextView style="@style/Label" android:text="@string/airports"
+                            android:textSize="12sp" android:gravity="center" />
+                    </LinearLayout>
+                    <LinearLayout style="@style/Column">
+                        <TextView android:id="@+id/flights" style="@style/Label.Title.Code"
+                            android:textColor="@color/blue" android:gravity="center" />
+                        <TextView style="@style/Label" android:text="@string/flights"
+                            android:textSize="12sp" android:gravity="center" />
+                    </LinearLayout>
+                    <LinearLayout style="@style/Column">
+                        <TextView android:id="@+id/favorites" style="@style/Label.Title.Code"
+                            android:textColor="@color/blue" android:gravity="center" />
+                        <TextView style="@style/Label" android:text="@string/favorites"
+                            android:textSize="12sp" android:gravity="center" />
+                    </LinearLayout>
+                </LinearLayout>
+                <TextView android:id="@+id/directions" style="@style/Label.Title"
+                    android:layout_marginTop="24dp" android:layout_marginBottom="12dp" />
+                <LinearLayout android:id="@+id/ticket" style="@style/Panel" android:orientation="vertical">
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+                        <LinearLayout style="@style/Column">
+                            <TextView android:id="@+id/origin" style="@style/Label.Title.Code" />
+                            <TextView android:id="@+id/originName" style="@style/Label" />
+                        </LinearLayout>
+                        <ImageView android:layout_width="48dp" android:layout_height="36dp"
+                            android:src="@drawable/plane" android:scaleType="center" android:contentDescription="@null" />
+                        <LinearLayout style="@style/Column">
+                            <TextView android:id="@+id/destination" style="@style/Label.Title.Code" android:gravity="end" />
+                            <TextView android:id="@+id/destinationName" style="@style/Label" android:gravity="end" />
+                        </LinearLayout>
+                    </LinearLayout>
+                    <View android:layout_width="match_parent" android:layout_height="1dp"
+                        android:layout_marginTop="16dp" android:layout_marginBottom="12dp"
+                        android:background="#DFE6F2" />
+                    <TextView android:id="@+id/routeId" style="@style/Label" android:fontFamily="monospace" />
+                    <TextView style="@style/Label" android:layout_marginTop="12dp" android:text="@string/sample" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+</FrameLayout>

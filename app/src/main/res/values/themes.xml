@@ -1,0 +1,41 @@
+<resources>
+    <color name="navy">#102E61</color>
+    <color name="page">#F4F6FB</color>
+    <color name="ink">#102747</color>
+    <color name="muted">#516681</color>
+    <color name="blue">#2156AD</color>
+    <style name="Theme.FlightSearch" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/blue</item>
+        <item name="android:windowBackground">@color/page</item>
+        <item name="android:statusBarColor">@color/navy</item>
+        <item name="android:navigationBarColor">@color/page</item>
+        <item name="android:windowLightNavigationBar">true</item>
+    </style>
+    <style name="Label" parent="Widget.AppCompat.TextView">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textColor">@color/muted</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:lineSpacingExtra">2dp</item>
+    </style>
+    <style name="Label.Title">
+        <item name="android:textSize">20sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/ink</item>
+    </style>
+    <style name="Label.Title.Code">
+        <item name="android:textSize">27sp</item>
+    </style>
+    <style name="Column">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:orientation">vertical</item>
+    </style>
+    <style name="Panel">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:padding">16dp</item>
+        <item name="android:background">@drawable/panel</item>
+    </style>
+</resources>
