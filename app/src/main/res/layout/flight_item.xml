@@ -1,0 +1,26 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" style="@style/Panel"
+    android:layout_margin="5dp" android:orientation="vertical">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+        <LinearLayout style="@style/Column">
+            <TextView android:id="@+id/origin" style="@style/Label.Title.Code" />
+            <TextView android:id="@+id/originCity" style="@style/Label.City" />
+            <TextView android:id="@+id/originName" style="@style/Label.Name" />
+        </LinearLayout>
+        <FrameLayout android:layout_width="60dp" android:layout_height="36dp">
+            <View android:layout_width="match_parent" android:layout_height="3dp" android:layout_gravity="center"
+                android:background="@drawable/dashes" android:layerType="software" />
+            <ImageView android:layout_width="32dp" android:layout_height="28dp" android:layout_gravity="center"
+                android:background="@android:color/white" android:src="@drawable/plane"
+                android:scaleType="centerInside" android:contentDescription="@null" />
+        </FrameLayout>
+        <LinearLayout style="@style/Column">
+            <TextView android:id="@+id/destination" style="@style/Label.Title.Code" android:gravity="end" />
+            <TextView android:id="@+id/destinationCity" style="@style/Label.City" android:gravity="end" />
+            <TextView android:id="@+id/destinationName" style="@style/Label.Name" android:gravity="end" />
+        </LinearLayout>
+    </LinearLayout>
+    <View android:layout_width="match_parent" android:layout_height="3dp"
+        android:layout_marginTop="12dp" android:layout_marginBottom="9dp"
+        android:background="@drawable/dashes" android:layerType="software" />
+    <TextView android:id="@+id/routeId" style="@style/Label" android:fontFamily="monospace" android:textSize="12sp" />
+</LinearLayout>
