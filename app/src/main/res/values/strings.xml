@@ -3,7 +3,8 @@
     <string name="hint">Аэропорт вылета или код IATA</string>
     <string name="clear">Очистить поиск</string>
     <string name="loading">Загружаем направления…</string>
-    <string name="error">Не удалось прочитать базу аэропортов. Попробуйте изменить запрос.</string>
+    <string name="error">Не удалось прочитать базу аэропортов.</string>
+    <string name="retry">Повторить попытку</string>
     <string name="airports">Аэропорты</string>
     <string name="directions">Направления из %1$s</string>
     <string name="route_id">ID  %1$s</string>

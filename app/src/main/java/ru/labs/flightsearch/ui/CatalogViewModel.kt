@@ -10,6 +10,8 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.emitAll
+import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.receiveAsFlow
@@ -42,13 +44,18 @@ class CatalogViewModel(
 
     @OptIn(ExperimentalCoroutinesApi::class)
     val state = request.filterNotNull().flatMapLatest { current ->
-        results(current).catch { emit(CatalogState.Error) }
+        flow { emitAll(results(current)) }.catch { emit(CatalogState.Error) }
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), CatalogState.Loading)
 
     private fun results(current: SearchRequest): Flow<CatalogState> = when {
         current.text.isBlank() -> repository.favorites().map { CatalogState.Favorites(it) }
         current.selected -> repository.departures(current.text).map { CatalogState.Departures(current.text, it) }
         else -> repository.suggestions(current.text).map { CatalogState.Suggestions(current.text, it) }
+    }
+
+    fun retry() {
+        val current = request.value ?: return
+        request.value = current.copy(attempt = current.attempt + 1)
     }
 
     fun edit(text: String) {

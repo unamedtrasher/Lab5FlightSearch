@@ -70,6 +70,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun setupSearch() = with(binding) {
+        retry.setOnClickListener { model.retry() }
         listOf(empty.svo, empty.muc, empty.dub).forEach { button ->
             button.setOnClickListener { select(button.text.toString()) }
         }
@@ -121,6 +122,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun render(state: CatalogState) = with(binding) {
+        retry.isVisible = state is CatalogState.Error
         empty.root.isVisible = false
         status.isVisible = true
         count.isVisible = false
