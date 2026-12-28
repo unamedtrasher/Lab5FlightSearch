@@ -105,4 +105,35 @@ class FlightDatabaseTest {
             assertTrue(repo.suggestions(code).first().any { it.code == code })
         }
     }
+
+    @Test
+    fun favoriteChangesAreReflectedInBothLists() = runBlocking {
+        val repo = RoomFlightRepository(db.flights(), cities)
+        val route = repo.departures("SVO").first().first()
+        repo.toggleFavorite(route)
+        val saved = repo.favorites().first().single()
+        assertEquals(route.copy(isFavorite = true), saved)
+        assertEquals(saved, repo.departures("SVO").first().first())
+        repo.toggleFavorite(saved)
+        assertTrue(repo.favorites().first().isEmpty())
+        assertEquals(route, repo.departures("SVO").first().first())
+    }
+
+    @Test
+    fun reverseDirectionsAreIndependent() = runBlocking {
+        val dao = db.flights()
+        dao.toggleFavorite("SVO", "MUC")
+        dao.toggleFavorite("MUC", "SVO")
+        assertEquals(listOf("MUC-SVO", "SVO-MUC"), dao.favorites().first().map { it.id })
+        dao.toggleFavorite("SVO", "MUC")
+        assertEquals("MUC-SVO", dao.favorites().first().single().id)
+    }
+
+    @Test
+    fun invalidDirectionsCannotBeAdded() = runBlocking {
+        val dao = db.flights()
+        dao.toggleFavorite("SVO", "SVO")
+        dao.toggleFavorite("SVO", "ZZZ")
+        assertTrue(dao.favorites().first().isEmpty())
+    }
 }
