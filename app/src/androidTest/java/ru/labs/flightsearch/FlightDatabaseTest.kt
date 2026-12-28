@@ -10,6 +10,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
+import ru.labs.flightsearch.data.CityDirectory
 import ru.labs.flightsearch.data.FlightDatabase
 import ru.labs.flightsearch.data.RoomFlightRepository
 import ru.labs.flightsearch.domain.CatalogStats
@@ -17,6 +18,7 @@ import ru.labs.flightsearch.domain.CatalogStats
 @RunWith(AndroidJUnit4::class)
 class FlightDatabaseTest {
     private val context = InstrumentationRegistry.getInstrumentation().targetContext
+    private val cities = CityDirectory(context.resources.getStringArray(R.array.airport_cities))
     private val testFile = "flight_search_test.db"
     private lateinit var db: FlightDatabase
 
@@ -39,7 +41,7 @@ class FlightDatabaseTest {
 
     @Test
     fun allAirportsHaveDistinctNonCircularRoutes() = runBlocking {
-        val repository = RoomFlightRepository(db.flights())
+        val repository = RoomFlightRepository(db.flights(), cities)
         val codes = repository.departures("SVO").first().map { it.arrivalCode } + "SVO"
         assertEquals(33, codes.toSet().size)
         for (code in codes) {
@@ -52,7 +54,7 @@ class FlightDatabaseTest {
 
     @Test
     fun normalizedCodeReturnsMostPopularDestinationFirst() = runBlocking {
-        val repository = RoomFlightRepository(db.flights())
+        val repository = RoomFlightRepository(db.flights(), cities)
         assertEquals("SVO-MUC", repository.departures(" svo ").first().first().id)
         assertTrue(repository.departures("ZZZ").first().isEmpty())
     }
@@ -67,5 +69,40 @@ class FlightDatabaseTest {
         db = FlightDatabase.create(context, testFile)
         assertEquals(CatalogStats(33, 1056, 1), db.flights().statistics().first())
         assertTrue(db.flights().departures("SVO").first().first().isFavorite)
+    }
+
+    @Test
+    fun suggestionsMatchCodesNamesAndCities() = runBlocking {
+        val repo = RoomFlightRepository(db.flights(), cities)
+        for (text in listOf(" svo ", "Sheremetyevo", "мОскВа", "Шереметьево", "Moscow")) {
+            assertEquals("SVO", repo.suggestions(text).first().single().code)
+        }
+        assertEquals("MUC", repo.suggestions("munich").first().single().code)
+        assertEquals("DUS", repo.suggestions("Dusseldorf").first().single().code)
+    }
+
+    @Test
+    fun matchesAreOrderedByPassengerCount() = runBlocking {
+        val repo = RoomFlightRepository(db.flights(), cities)
+        assertEquals(listOf("AMS", "HAM", "BGY"), repo.suggestions("am").first().map { it.code })
+        assertEquals(listOf("SVO", "MUC", "DUB", "LIS", "BRU"), repo.suggestions("").first().map { it.code })
+    }
+
+    @Test
+    fun specialCharactersDoNotMatchEveryAirport() = runBlocking {
+        val repo = RoomFlightRepository(db.flights(), cities)
+        for (text in listOf("!%", "_", "%", "zzz")) {
+            assertTrue(repo.suggestions(text).first().isEmpty())
+        }
+    }
+
+    @Test
+    fun allAirportCodesReturnTheirOwnCity() = runBlocking {
+        val repo = RoomFlightRepository(db.flights(), cities)
+        val codes = repo.departures("SVO").first().map { it.arrivalCode } + "SVO"
+        for (code in codes) {
+            assertTrue(cities.city(code).isNotBlank())
+            assertTrue(repo.suggestions(code).first().any { it.code == code })
+        }
     }
 }
