@@ -38,6 +38,7 @@
         </LinearLayout>
         <TextView android:id="@+id/status" style="@style/Label" android:padding="18dp"
             android:gravity="center" android:text="@string/loading" />
+        <include android:id="@+id/empty" layout="@layout/empty_favorites" />
         <androidx.recyclerview.widget.RecyclerView android:id="@+id/list"
             android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
             android:paddingStart="10dp" android:paddingEnd="10dp" android:paddingBottom="12dp"

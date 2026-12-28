@@ -2,6 +2,7 @@ package ru.labs.flightsearch.data
 
 import androidx.room.Dao
 import androidx.room.Query
+import androidx.room.Transaction
 import kotlinx.coroutines.flow.Flow
 import ru.labs.flightsearch.domain.AirportOption
 import ru.labs.flightsearch.domain.CatalogStats
@@ -41,4 +42,35 @@ interface FlightDao {
         ORDER BY destination.passengers DESC, destination.iata_code
     """)
     fun departures(code: String): Flow<List<Route>>
+
+    @Query("""
+        SELECT origin.iata_code AS departureCode, origin.name AS departureName,
+               destination.iata_code AS arrivalCode, destination.name AS arrivalName,
+               1 AS isFavorite
+        FROM favorite
+        JOIN airport AS origin ON origin.iata_code = favorite.departure_code
+        JOIN airport AS destination ON destination.iata_code = favorite.destination_code
+        ORDER BY favorite.id DESC
+    """)
+    fun favorites(): Flow<List<Route>>
+
+    @Query("""
+        DELETE FROM favorite
+        WHERE departure_code = :origin AND destination_code = :destination
+    """)
+    suspend fun removeFavorite(origin: String, destination: String): Int
+
+    @Query("""
+        INSERT INTO favorite (departure_code, destination_code)
+        SELECT a.iata_code, b.iata_code FROM flight
+        JOIN airport AS a ON flight.departureAirportId = a.id
+        JOIN airport AS b ON flight.arrivalAirportId = b.id
+        WHERE a.iata_code = :origin AND b.iata_code = :destination
+    """)
+    suspend fun insertFavorite(origin: String, destination: String)
+
+    @Transaction
+    suspend fun toggleFavorite(origin: String, destination: String) {
+        if (removeFavorite(origin, destination) == 0) insertFavorite(origin, destination)
+    }
 }

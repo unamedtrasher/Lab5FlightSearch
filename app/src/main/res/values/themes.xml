@@ -60,4 +60,11 @@
     </style>
     <integer name="columns">1</integer>
     <dimen name="top_space">18dp</dimen>
+    <style name="Shortcut" parent="Widget.Material3.Button">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">48dp</item>
+        <item name="android:layout_margin">3dp</item>
+        <item name="android:textColor">@color/blue</item>
+        <item name="backgroundTint">#E7EFFF</item>
+    </style>
 </resources>

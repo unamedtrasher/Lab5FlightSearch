@@ -5,10 +5,18 @@
     <string name="loading">Загружаем направления…</string>
     <string name="error">Не удалось прочитать базу аэропортов. Попробуйте изменить запрос.</string>
     <string name="airports">Аэропорты</string>
-    <string name="popular">Популярные аэропорты</string>
     <string name="directions">Направления из %1$s</string>
     <string name="route_id">ID  %1$s</string>
     <string name="not_found">Аэропорт не найден</string>
     <string name="check_code">Проверьте название или введите код из трёх букв, например SVO.</string>
     <string name="no_routes">Из этого аэропорта нет направлений</string>
+    <string name="favorites">Избранное</string>
+    <string name="empty_title">Сохраните первый маршрут</string>
+    <string name="empty_help">Выберите аэропорт вылета и нажмите на сердце рядом с нужным рейсом.</string>
+    <string name="add_favorite">Добавить в избранное %1$s</string>
+    <string name="remove_favorite">Убрать из избранного %1$s</string>
+    <string name="storage_error">Не удалось прочитать или сохранить данные</string>
+    <string name="svo" translatable="false">SVO</string>
+    <string name="muc" translatable="false">MUC</string>
+    <string name="dub" translatable="false">DUB</string>
 </resources>
